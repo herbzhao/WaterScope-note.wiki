@@ -69,11 +69,12 @@ sudo nano /etc/sysctl.conf
 net.ipv4.ip_forward=1
 ```
 
+Finally
+```
 sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
 sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
 sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT  
-
 sh -c "iptables-save > /etc/iptables.ipv4.nat"
-
 sudo update-rc.d hostapd enable
 sudo update-rc.d isc-dhcp-server enable 
+```

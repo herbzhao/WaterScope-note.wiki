@@ -1,1 +1,5 @@
-s
+Flask,
+Flask wtf,
+celery,
+supervisord,
+radis-server,

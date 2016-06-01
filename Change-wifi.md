@@ -31,7 +31,7 @@ sed -i '' 's/ignore_broadcast_ssid=.*/ignore_broadcast_ssid=0/' $file
 #! /bin/sh
 
 #variables to input
-file=wpa_supplicant.conf
+file=/etc/wpa_supplicant/wpa_supplicant.conf
 read -e  -p "Enter the eduroam account: " identity
 echo "You entered: $identity"
 

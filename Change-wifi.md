@@ -1,12 +1,12 @@
 # Change wifi hotspot name and password
 Change content of file by shell command
-[http://stackoverflow.com/questions/14643531/changing-contents-of-a-file-through-shell-script]
+http://stackoverflow.com/questions/14643531/changing-contents-of-a-file-through-shell-script
 
 Allow user input by shell
-[http://stackoverflow.com/questions/226703/how-do-i-prompt-for-input-in-a-linux-shell-script]
+http://stackoverflow.com/questions/226703/how-do-i-prompt-for-input-in-a-linux-shell-script
 
 
-sed explained: [http://www.grymoire.com/Unix/Sed.html]
+sed explained: http://www.grymoire.com/Unix/Sed.html
 ```
 #! /bin/sh
 

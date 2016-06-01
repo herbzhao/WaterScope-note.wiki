@@ -1,3 +1,37 @@
+
+# To do it automatically with a shell script
+
+```shell
+
+echo "Configure: /etc/hostapd/hostapd.conf"                                                     | tee -a ${log_file} 
+if [ ! -f /etc/hostapd/hostapd.conf ]; then
+# -f = True if FILE exists and is a regular file. !-f = file does not exist
+	touch /etc/hostapd/hostapd.conf    
+#The touch command is the easiest way to create new, empty files. 
+fi
+	
+echo "interface=$NIC"                                    >  /etc/hostapd/hostapd.conf
+#echo "something" > file  Erase the file and add a line
+
+echo "ssid=${AP_SSID}"                                   >> /etc/hostapd/hostapd.conf
+#echo "something" >> file  Append the file and add a line
+
+
+echo "channel=${AP_CHANNEL}"                             >> /etc/hostapd/hostapd.conf
+echo "# WPA and WPA2 configuration"                      >> /etc/hostapd/hostapd.conf
+echo "macaddr_acl=0"                                     >> /etc/hostapd/hostapd.conf
+echo "auth_algs=1"                                       >> /etc/hostapd/hostapd.conf
+echo "ignore_broadcast_ssid=0"                           >> /etc/hostapd/hostapd.conf
+echo "wpa=2"                                             >> /etc/hostapd/hostapd.conf
+echo "wpa_passphrase=${AP_WPA_PASSPHRASE}"               >> /etc/hostapd/hostapd.conf
+echo "wpa_key_mgmt=WPA-PSK"                              >> /etc/hostapd/hostapd.conf
+echo "wpa_pairwise=TKIP"                                 >> /etc/hostapd/hostapd.conf
+echo "rsn_pairwise=CCMP"                                 >> /etc/hostapd/hostapd.conf
+echo "# Hardware configuration"                          >> /etc/hostapd/hostapd.conf
+```
+
+
+#Setting required for config files for hostapd, dhcp-server and iptables
 Based on tutorial here: [http://raspberry-at-home.com/hotspot-wifi-access-point/](http://raspberry-at-home.com/hotspot-wifi-access-point/)
 
 

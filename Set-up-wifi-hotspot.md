@@ -49,3 +49,31 @@ subnet 10.0.0.0 netmask 255.255.255.0 {
 
 ```
 
+sudo nano /etc/udhcpd.conf
+```
+INTERFACES="wlan0"
+```
+
+sudo nano  /etc/network/interfaces
+```
+allow-hotplug wlan0
+iface wlan0 inet static
+address 10.0.0.1
+netmask 255.255.255.0
+
+up iptables-restore < /etc/iptables.ipv4.nat
+```
+
+sudo nano /etc/sysctl.conf 
+```
+net.ipv4.ip_forward=1
+```
+
+sudo iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+sudo iptables -A FORWARD -i eth0 -o wlan0 -m state --state RELATED,ESTABLISHED -j ACCEPT
+sudo iptables -A FORWARD -i wlan0 -o eth0 -j ACCEPT  
+
+sh -c "iptables-save > /etc/iptables.ipv4.nat"
+
+sudo update-rc.d hostapd enable
+sudo update-rc.d isc-dhcp-server enable 
